@@ -3,9 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { PublicSiteConfig, SiteProductConfig } from "@/lib/site-config/types";
 import { DEFAULT_COUNTRY, DEFAULT_CURRENCY, DEFAULT_LOCALE } from "@/lib/worldwide/config";
-import { fetchCountryByIp, fetchCurrencyForCountry, fetchUsdRates } from "@/lib/worldwide/client";
 import { copyByLocale } from "@/lib/worldwide/copy";
-import { fallbackCurrencyForCountry } from "@/lib/worldwide/countryLocaleMap";
 import { formatPrice } from "@/lib/worldwide/formatPrice";
 
 type WorldwideState = {
@@ -49,7 +47,7 @@ export function useWorldwide() {
     currency: DEFAULT_CURRENCY,
     locale: DEFAULT_LOCALE,
     rates: { USD: 1 },
-    ready: false,
+    ready: true,
   });
 
   useEffect(() => {
@@ -58,26 +56,19 @@ export function useWorldwide() {
     async function load() {
       const params = new URLSearchParams(window.location.search);
       const queryCountry = params.get("country")?.toUpperCase();
-      const queryCurrency = params.get("currency")?.toUpperCase();
-
-      const country = queryCountry || (await fetchCountryByIp());
-      const locale = DEFAULT_LOCALE;
-      const currency = queryCurrency || (await fetchCurrencyForCountry(country)) || fallbackCurrencyForCountry(country);
-      const [configResponse, rates] = await Promise.all([
-        fetch("/api/config", { cache: "no-store" }),
-        fetchUsdRates(),
-      ]);
+      const configResponse = await fetch("/api/config", { cache: "no-store" });
       const config = (await configResponse.json()) as PublicSiteConfig;
 
       if (!cancelled) {
-        setState({
+        setState((current) => ({
+          ...current,
           config,
-          country,
-          currency,
-          locale,
-          rates,
+          country: queryCountry || current.country,
+          currency: DEFAULT_CURRENCY,
+          locale: DEFAULT_LOCALE,
+          rates: { USD: 1 },
           ready: true,
-        });
+        }));
       }
     }
 
@@ -85,7 +76,9 @@ export function useWorldwide() {
       if (!cancelled) {
         setState((current) => ({
           ...current,
-          currency: fallbackCurrencyForCountry(current.country),
+          currency: DEFAULT_CURRENCY,
+          locale: DEFAULT_LOCALE,
+          rates: { USD: 1 },
           ready: true,
         }));
       }
@@ -165,17 +158,4 @@ export function useWorldwide() {
     productOldPrice,
     getCheckoutUrl,
   };
-}
-
-export function WorldwideLoading() {
-  return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-6 text-foreground">
-      <div className="flex flex-col items-center gap-3 text-center">
-        <div className="font-title text-[42px] uppercase leading-none text-foreground">FIFA</div>
-        <div className="h-1.5 w-48 overflow-hidden rounded-full bg-muted">
-          <div className="h-full w-1/2 animate-pulse rounded-full bg-primary" />
-        </div>
-      </div>
-    </main>
-  );
 }

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { useMemo, useState } from "react";
 import { jerseys } from "@/data/jerseys";
-import { useWorldwide, WorldwideLoading } from "@/hooks/useWorldwide";
+import { useWorldwide } from "@/hooks/useWorldwide";
 
 export function JerseysStoreClient() {
   const [query, setQuery] = useState("");
@@ -24,10 +24,6 @@ export function JerseysStoreClient() {
         .includes(normalizedQuery),
     );
   }, [query]);
-
-  if (!worldwide.ready) {
-    return <WorldwideLoading />;
-  }
 
   return (
     <main className="min-h-screen bg-[#eef3fb] text-[#061226]">

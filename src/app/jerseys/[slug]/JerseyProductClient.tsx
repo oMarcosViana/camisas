@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, Check, Minus, Plus, Ruler, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
 import { useMemo, useState } from "react";
 import { jerseyFits, jerseySizes, type JerseyProduct } from "@/data/jerseys";
-import { useWorldwide, WorldwideLoading } from "@/hooks/useWorldwide";
+import { useWorldwide } from "@/hooks/useWorldwide";
 
 type JerseyProductClientProps = {
   jersey: JerseyProduct;
@@ -25,10 +25,6 @@ export function JerseyProductClient({ jersey }: JerseyProductClientProps) {
     () => worldwide.getCheckoutUrl(jersey.slug).replace(/:(\d+)(?=([?#].*)?$)/, `:${quantity}`),
     [jersey.slug, quantity, worldwide],
   );
-
-  if (!worldwide.ready) {
-    return <WorldwideLoading />;
-  }
 
   return (
     <main className="min-h-screen bg-[#eef3fb] text-[#061226]">
