@@ -1,0 +1,148 @@
+{
+  "products": [
+    {
+      "id": "france-2026-home-jersey",
+      "name": "France 2026 Home",
+      "priceUsd": 30,
+      "oldPriceUsd": 100
+    },
+    {
+      "id": "france-2026-away-jersey",
+      "name": "France 2026 Away",
+      "priceUsd": 30,
+      "oldPriceUsd": 100
+    },
+    {
+      "id": "spain-2026-home-jersey",
+      "name": "Spain 2026 Home",
+      "priceUsd": 30,
+      "oldPriceUsd": 100
+    },
+    {
+      "id": "spain-2026-away-jersey",
+      "name": "Spain 2026 Away",
+      "priceUsd": 30,
+      "oldPriceUsd": 100
+    },
+    {
+      "id": "argentina-2026-home-jersey",
+      "name": "Argentina 2026 Home",
+      "priceUsd": 30,
+      "oldPriceUsd": 100
+    },
+    {
+      "id": "argentina-2026-away-jersey",
+      "name": "Argentina 2026 Away",
+      "priceUsd": 30,
+      "oldPriceUsd": 100
+    },
+    {
+      "id": "brazil-2026-home-jersey",
+      "name": "Brazil 2026 Home",
+      "priceUsd": 30,
+      "oldPriceUsd": 100
+    },
+    {
+      "id": "brazil-2026-away-jersey",
+      "name": "Brazil 2026 Away",
+      "priceUsd": 30,
+      "oldPriceUsd": 100
+    },
+    {
+      "id": "england-2026-home-jersey",
+      "name": "England 2026 Home",
+      "priceUsd": 30,
+      "oldPriceUsd": 100
+    },
+    {
+      "id": "england-2026-away-jersey",
+      "name": "England 2026 Away",
+      "priceUsd": 30,
+      "oldPriceUsd": 100
+    },
+    {
+      "id": "germany-2026-home-jersey",
+      "name": "Germany 2026 Home",
+      "priceUsd": 30,
+      "oldPriceUsd": 100
+    },
+    {
+      "id": "germany-2026-away-jersey",
+      "name": "Germany 2026 Away",
+      "priceUsd": 30,
+      "oldPriceUsd": 100
+    },
+    {
+      "id": "usa-2026-home-jersey",
+      "name": "USA 2026 Home",
+      "priceUsd": 30,
+      "oldPriceUsd": 100
+    },
+    {
+      "id": "usa-2026-away-jersey",
+      "name": "USA 2026 Away",
+      "priceUsd": 30,
+      "oldPriceUsd": 100
+    },
+    {
+      "id": "mexico-2026-home-jersey",
+      "name": "Mexico 2026 Home",
+      "priceUsd": 30,
+      "oldPriceUsd": 100
+    },
+    {
+      "id": "mexico-2026-away-jersey",
+      "name": "Mexico 2026 Away",
+      "priceUsd": 30,
+      "oldPriceUsd": 100
+    },
+    {
+      "id": "canada-2026-home-jersey",
+      "name": "Canada 2026 Home",
+      "priceUsd": 30,
+      "oldPriceUsd": 100
+    },
+    {
+      "id": "canada-2026-away-jersey",
+      "name": "Canada 2026 Away",
+      "priceUsd": 30,
+      "oldPriceUsd": 100
+    }
+  ],
+  "checkoutLinks": [
+    {
+      "id": "link-1",
+      "label": "Checkout 1",
+      "url": "https://store.fifa.com/products/france-2026-home-jersey-mens:1"
+    }
+  ],
+  "activeCheckoutLinkId": "link-1",
+  "checkoutGroups": [
+    {
+      "id": "grupo-1",
+      "label": "Grupo 1",
+      "productLinks": {
+        "france-2026-home-jersey": "https://store.fifa.com/products/france-2026-home-jersey-mens:1",
+        "france-2026-away-jersey": "https://store.fifa.com/products/france-2026-away-jersey-mens:1",
+        "spain-2026-home-jersey": "https://store.fifa.com/products/adidas-spain-2026-home-jersey-mens:1",
+        "spain-2026-away-jersey": "https://store.fifa.com/products/adidas-spain-2026-away-jersey-mens:1",
+        "argentina-2026-home-jersey": "https://store.fifa.com/products/adidas-argentina-2026-home-jersey-mens:1",
+        "argentina-2026-away-jersey": "https://store.fifa.com/products/adidas-argentina-2026-away-jersey-mens:1",
+        "brazil-2026-home-jersey": "https://store.fifa.com/products/brazil-2026-home-jersey-mens:1",
+        "brazil-2026-away-jersey": "https://store.fifa.com/products/brazil-2026-away-jersey-mens:1",
+        "england-2026-home-jersey": "https://store.fifa.com/products/england-2026-home-jersey-mens:1",
+        "england-2026-away-jersey": "https://store.fifa.com/products/england-2026-away-jersey-mens:1",
+        "germany-2026-home-jersey": "https://store.fifa.com/products/adidas-germany-2026-home-jersey-mens:1",
+        "germany-2026-away-jersey": "https://store.fifa.com/products/adidas-germany-2026-away-jersey-mens:1",
+        "usa-2026-home-jersey": "https://store.fifa.com/products/usa-2026-home-jersey-mens:1",
+        "usa-2026-away-jersey": "https://store.fifa.com/products/usa-2026-away-jersey-mens:1",
+        "mexico-2026-home-jersey": "https://store.fifa.com/products/adidas-mexico-2026-home-jersey-mens:1",
+        "mexico-2026-away-jersey": "https://store.fifa.com/products/adidas-mexico-2026-away-jersey-mens:1",
+        "canada-2026-home-jersey": "https://store.fifa.com/products/canada-2026-home-jersey-mens:1",
+        "canada-2026-away-jersey": "https://store.fifa.com/products/canada-2026-away-jersey-mens:1"
+      }
+    }
+  ],
+  "activeCheckoutGroupId": "grupo-1",
+  "globalScripts": []
+}
