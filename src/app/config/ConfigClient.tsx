@@ -21,8 +21,8 @@ import { Textarea } from "@/components/ui/textarea";
 import type { CheckoutGroup, SiteConfig } from "@/lib/site-config/types";
 
 const blankGroup = (products: SiteConfig["products"], index: number): CheckoutGroup => ({
-  id: `grupo-${Date.now()}-${index}`,
-  label: `Grupo ${index}`,
+  id: `group-${Date.now()}-${index}`,
+  label: `Group ${index}`,
   productLinks: Object.fromEntries(products.map((product) => [product.id, "#offer"])),
 });
 
@@ -54,7 +54,7 @@ export function ConfigClient() {
 
     if (!response.ok) {
       setStatus("idle");
-      setMessage("Senha inválida ou painel indisponível.");
+      setMessage("Invalid password or unavailable panel.");
       return;
     }
 
@@ -84,19 +84,19 @@ export function ConfigClient() {
     setStatus("idle");
 
     if (!response.ok) {
-      setMessage(data.error ?? "Não foi possível salvar.");
+      setMessage(data.error ?? "Unable to save.");
       return;
     }
 
-    setMessage("Configuração salva. A landing já usa esses dados.");
+    setMessage("Configuration saved. The landing page is already using these values.");
   }
 
   const productCountLabel = useMemo(() => {
     if (!config) {
-      return "0 produtos";
+      return "0 products";
     }
 
-    return `${config.products.length} produtos`;
+    return `${config.products.length} products`;
   }, [config]);
 
   if (!mounted) {
@@ -111,13 +111,13 @@ export function ConfigClient() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Shield data-icon="inline-start" />
-                Painel de configuração
+                Configuration panel
               </CardTitle>
-              <CardDescription>Entre para editar preços, checkouts e UTMFY script.</CardDescription>
+              <CardDescription>Sign in to edit prices, checkouts, and the UTMFY script.</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-4">
               <div className="flex flex-col gap-2">
-                <Label htmlFor="password">Senha administrativa</Label>
+                <Label htmlFor="password">Admin password</Label>
                 <Input
                   id="password"
                   onChange={(event) => setPassword(event.target.value)}
@@ -132,13 +132,13 @@ export function ConfigClient() {
               </div>
               {message ? (
                 <Alert variant="destructive">
-                  <AlertTitle>Acesso negado</AlertTitle>
+                  <AlertTitle>Access denied</AlertTitle>
                   <AlertDescription>{message}</AlertDescription>
                 </Alert>
               ) : null}
               <Button disabled={status === "loading"} onClick={() => loadConfig()} size="lg">
                 <Shield data-icon="inline-start" />
-                {status === "loading" ? "Entrando..." : "Entrar"}
+                {status === "loading" ? "Signing in..." : "Sign in"}
               </Button>
             </CardContent>
           </Card>
@@ -152,9 +152,9 @@ export function ConfigClient() {
       <div className="mx-auto flex max-w-7xl flex-col gap-6">
         <Card className="rounded-lg">
           <CardHeader>
-            <CardTitle className="text-xl">Painel worldwide</CardTitle>
+            <CardTitle className="text-xl">Worldwide panel</CardTitle>
             <CardDescription>
-              Configure preços em USD, rodízio de checkout e UTMFY script sem editar JSON.
+              Configure USD prices, checkout rotation, and the UTMFY script without editing JSON.
             </CardDescription>
             <CardAction>
               <Badge variant="secondary">{productCountLabel}</Badge>
@@ -169,11 +169,11 @@ export function ConfigClient() {
             ) : null}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="text-sm text-muted-foreground">
-                Os nomes dos produtos são travados para bater exatamente com a landing.
+                Product names are locked so they match the landing page exactly.
               </div>
               <Button disabled={status === "saving"} onClick={saveConfig}>
                 <Save data-icon="inline-start" />
-                {status === "saving" ? "Salvando..." : "Salvar"}
+                {status === "saving" ? "Saving..." : "Save"}
               </Button>
             </div>
           </CardContent>
@@ -181,7 +181,7 @@ export function ConfigClient() {
 
         <Tabs defaultValue="products">
           <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="products">Produtos</TabsTrigger>
+            <TabsTrigger value="products">Products</TabsTrigger>
             <TabsTrigger value="checkout">Checkouts</TabsTrigger>
             <TabsTrigger value="scripts">UTMFY script</TabsTrigger>
           </TabsList>
@@ -196,7 +196,7 @@ export function ConfigClient() {
                   </CardHeader>
                   <CardContent className="grid gap-4 sm:grid-cols-2">
                     <div className="flex flex-col gap-2">
-                      <Label htmlFor={`price-${product.id}`}>Preço novo em USD</Label>
+                      <Label htmlFor={`price-${product.id}`}>New price in USD</Label>
                       <Input
                         id={`price-${product.id}`}
                         min="0"
@@ -219,7 +219,7 @@ export function ConfigClient() {
                       />
                     </div>
                     <div className="flex flex-col gap-2">
-                      <Label htmlFor={`old-price-${product.id}`}>Preço antigo em USD</Label>
+                      <Label htmlFor={`old-price-${product.id}`}>Old price in USD</Label>
                       <Input
                         id={`old-price-${product.id}`}
                         min="0"
@@ -258,7 +258,7 @@ export function ConfigClient() {
                         {config.activeCheckoutGroupId === group.id ? (
                           <Badge>
                             <Check data-icon="inline-start" />
-                            Ativo
+                            Active
                           </Badge>
                         ) : null}
                       </CardTitle>
@@ -273,7 +273,7 @@ export function ConfigClient() {
                           size="sm"
                           variant={config.activeCheckoutGroupId === group.id ? "default" : "outline"}
                         >
-                          Ativar
+                          Activate
                         </Button>
                         <Button
                           disabled={config.checkoutGroups.length <= 1}
@@ -300,7 +300,7 @@ export function ConfigClient() {
                     </CardHeader>
                     <CardContent className="flex flex-col gap-4">
                       <div className="flex flex-col gap-2">
-                        <Label htmlFor={`group-label-${group.id}`}>Nome do grupo</Label>
+                        <Label htmlFor={`group-label-${group.id}`}>Group name</Label>
                         <Input
                           id={`group-label-${group.id}`}
                           onChange={(event) =>
@@ -372,20 +372,20 @@ export function ConfigClient() {
                   variant="outline"
                 >
                   <Plus data-icon="inline-start" />
-                  Adicionar grupo
+                  Add group
                 </Button>
               </div>
             ) : (
               <Card className="rounded-lg">
                 <CardHeader>
-                  <CardTitle className="text-base">Links de checkout</CardTitle>
-                  <CardDescription>Use esta lista quando a landing tiver apenas um produto.</CardDescription>
+                  <CardTitle className="text-base">Checkout links</CardTitle>
+                  <CardDescription>Use this list when the landing page has only one product.</CardDescription>
                 </CardHeader>
                 <CardContent className="flex flex-col gap-4">
                   {config.checkoutLinks.map((link, index) => (
                     <div className="grid gap-3 rounded-lg border p-3 sm:grid-cols-[1fr_2fr_auto]" key={link.id}>
                       <Input
-                        aria-label="Label do checkout"
+                        aria-label="Checkout label"
                         onChange={(event) =>
                           setConfig((current) =>
                             current
@@ -401,7 +401,7 @@ export function ConfigClient() {
                         value={link.label}
                       />
                       <Input
-                        aria-label="URL do checkout"
+                        aria-label="Checkout URL"
                         onChange={(event) =>
                           setConfig((current) =>
                             current
@@ -424,7 +424,7 @@ export function ConfigClient() {
                         }
                         variant={config.activeCheckoutLinkId === link.id ? "default" : "outline"}
                       >
-                        Ativar
+                        Activate
                       </Button>
                     </div>
                   ))}
@@ -449,7 +449,7 @@ export function ConfigClient() {
                     variant="outline"
                   >
                     <Plus data-icon="inline-start" />
-                    Adicionar link
+                    Add link
                   </Button>
                 </CardContent>
               </Card>
@@ -460,7 +460,7 @@ export function ConfigClient() {
             <Card className="rounded-lg">
               <CardHeader>
                 <CardTitle className="text-base">UTMFY script</CardTitle>
-                <CardDescription>Salve uma tag por campo. O layout injeta os scripts no head.</CardDescription>
+                <CardDescription>Save one tag per field. The layout injects scripts into the head.</CardDescription>
               </CardHeader>
               <CardContent className="flex flex-col gap-4">
                 {config.globalScripts.map((script, index) => (
@@ -498,7 +498,7 @@ export function ConfigClient() {
                       variant="destructive"
                     >
                       <Trash2 data-icon="inline-start" />
-                      Remover
+                      Remove
                     </Button>
                   </div>
                 ))}
@@ -511,7 +511,7 @@ export function ConfigClient() {
                   variant="outline"
                 >
                   <Plus data-icon="inline-start" />
-                  Adicionar script
+                  Add script
                 </Button>
               </CardContent>
             </Card>

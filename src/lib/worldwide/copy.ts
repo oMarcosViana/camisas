@@ -36,47 +36,15 @@ const en: Copy = {
   loading: "Preparing your local offer",
 };
 
-const pt: Copy = {
-  searchPlaceholder: "Buscar camisas",
-  jerseys: "camisas",
-  noResultsTitle: "Nenhuma camisa encontrada.",
-  noResultsBody: "Tente buscar por país, marca ou modelo.",
-  view: "Ver",
-  sale: "70% off",
-  size: "Tamanho",
-  sizing: "Modelagem padrão de camisa de futebol",
-  fit: "Modelo",
-  quantity: "Quantidade",
-  licensed: "Visual licenciado",
-  dispatch: "Envio rápido",
-  easySizing: "Tamanhos fáceis",
-  buyNow: "Comprar agora",
-  loading: "Preparando sua oferta local",
-};
-
-const es: Copy = {
-  ...en,
-  searchPlaceholder: "Buscar camisetas",
-  jerseys: "camisetas",
-  noResultsTitle: "No se encontraron camisetas.",
-  noResultsBody: "Busca por país, marca o modelo.",
-  view: "Ver",
-  size: "Talla",
-  fit: "Corte",
-  quantity: "Cantidad",
-  buyNow: "Comprar ahora",
-  loading: "Preparando tu oferta local",
-};
-
 export const copyByLocale: Record<SupportedLocale, Copy> = {
   en,
-  es,
+  es: en,
   fr: en,
   de: en,
   it: en,
   nl: en,
-  "pt-BR": pt,
-  "pt-PT": pt,
+  "pt-BR": en,
+  "pt-PT": en,
   pl: en,
   sv: en,
   tr: en,

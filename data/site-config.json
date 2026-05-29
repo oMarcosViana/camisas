@@ -119,8 +119,8 @@
   "activeCheckoutLinkId": "link-1",
   "checkoutGroups": [
     {
-      "id": "grupo-1",
-      "label": "Grupo 1",
+      "id": "group-1",
+      "label": "Group 1",
       "productLinks": {
         "france-2026-home-jersey": "https://store.fifa.com/products/france-2026-home-jersey-mens:1",
         "france-2026-away-jersey": "https://store.fifa.com/products/france-2026-away-jersey-mens:1",
@@ -143,6 +143,6 @@
       }
     }
   ],
-  "activeCheckoutGroupId": "grupo-1",
+  "activeCheckoutGroupId": "group-1",
   "globalScripts": []
 }

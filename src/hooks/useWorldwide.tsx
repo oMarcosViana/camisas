@@ -2,10 +2,10 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { PublicSiteConfig, SiteProductConfig } from "@/lib/site-config/types";
-import { DEFAULT_COUNTRY, DEFAULT_CURRENCY, DEFAULT_LOCALE, isSupportedLocale } from "@/lib/worldwide/config";
+import { DEFAULT_COUNTRY, DEFAULT_CURRENCY, DEFAULT_LOCALE } from "@/lib/worldwide/config";
 import { fetchCountryByIp, fetchCurrencyForCountry, fetchUsdRates } from "@/lib/worldwide/client";
 import { copyByLocale } from "@/lib/worldwide/copy";
-import { fallbackCurrencyForCountry, localeForCountry } from "@/lib/worldwide/countryLocaleMap";
+import { fallbackCurrencyForCountry } from "@/lib/worldwide/countryLocaleMap";
 import { formatPrice } from "@/lib/worldwide/formatPrice";
 
 type WorldwideState = {
@@ -58,11 +58,10 @@ export function useWorldwide() {
     async function load() {
       const params = new URLSearchParams(window.location.search);
       const queryCountry = params.get("country")?.toUpperCase();
-      const queryLocale = params.get("lang");
       const queryCurrency = params.get("currency")?.toUpperCase();
 
       const country = queryCountry || (await fetchCountryByIp());
-      const locale = isSupportedLocale(queryLocale) ? queryLocale : localeForCountry(country);
+      const locale = DEFAULT_LOCALE;
       const currency = queryCurrency || (await fetchCurrencyForCountry(country)) || fallbackCurrencyForCountry(country);
       const [configResponse, rates] = await Promise.all([
         fetch("/api/config", { cache: "no-store" }),
@@ -171,12 +170,11 @@ export function useWorldwide() {
 export function WorldwideLoading() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-background px-6 text-foreground">
-      <div className="flex flex-col items-center gap-4 text-center">
-        <img alt="FIFA World Cup 2026" className="h-14 w-auto" src="/logofifa.svg" />
+      <div className="flex flex-col items-center gap-3 text-center">
+        <div className="font-title text-[42px] uppercase leading-none text-foreground">FIFA</div>
         <div className="h-1.5 w-48 overflow-hidden rounded-full bg-muted">
           <div className="h-full w-1/2 animate-pulse rounded-full bg-primary" />
         </div>
-        <p className="text-sm font-semibold text-muted-foreground">Preparing your local offer</p>
       </div>
     </main>
   );

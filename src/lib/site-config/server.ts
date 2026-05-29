@@ -31,12 +31,12 @@ export function createDefaultSiteConfig(): SiteConfig {
     activeCheckoutLinkId: "link-1",
     checkoutGroups: [
       {
-        id: "grupo-1",
-        label: "Grupo 1",
+        id: "group-1",
+        label: "Group 1",
         productLinks,
       },
     ],
-    activeCheckoutGroupId: "grupo-1",
+    activeCheckoutGroupId: "group-1",
     globalScripts: [],
   };
 }
@@ -70,7 +70,7 @@ function mergeWithRealProducts(config: SiteConfig): SiteConfig {
     (group) => group.id === config.activeCheckoutGroupId,
   )
     ? config.activeCheckoutGroupId
-    : checkoutGroups[0]?.id ?? "grupo-1";
+    : checkoutGroups[0]?.id ?? "group-1";
 
   const checkoutLinks =
     config.checkoutLinks.length > 0 ? config.checkoutLinks : createDefaultSiteConfig().checkoutLinks;
@@ -135,23 +135,23 @@ export function validateSiteConfig(config: SiteConfig): string[] {
   const realIds = new Set(jerseys.map((jersey) => jersey.slug));
 
   if (!Array.isArray(config.products) || config.products.length !== jerseys.length) {
-    errors.push("A quantidade de produtos precisa bater com a landing.");
+      errors.push("The product count must match the landing page.");
   }
 
   for (const jersey of jerseys) {
     const product = config.products.find((item) => item.id === jersey.slug);
 
     if (!product) {
-      errors.push(`Produto ausente: ${jersey.name}.`);
+      errors.push(`Missing product: ${jersey.name}.`);
       continue;
     }
 
     if (product.name !== jersey.name) {
-      errors.push(`Nome do produto ${jersey.slug} precisa ser ${jersey.name}.`);
+      errors.push(`Product name ${jersey.slug} must be ${jersey.name}.`);
     }
 
     if (product.priceUsd < 0 || product.oldPriceUsd < 0) {
-      errors.push(`Preços inválidos em ${jersey.name}.`);
+      errors.push(`Invalid prices in ${jersey.name}.`);
     }
   }
 
@@ -159,30 +159,30 @@ export function validateSiteConfig(config: SiteConfig): string[] {
 
   if (hasMultipleProducts) {
     if (!config.checkoutGroups.some((group) => group.id === config.activeCheckoutGroupId)) {
-      errors.push("Selecione um grupo de checkout ativo.");
+      errors.push("Select an active checkout group.");
     }
 
     config.checkoutGroups.forEach((group: CheckoutGroup) => {
       if (!group.id.trim() || !group.label.trim()) {
-        errors.push("Todo grupo de checkout precisa ter id e label.");
+        errors.push("Every checkout group needs an id and a label.");
       }
 
       realIds.forEach((productId) => {
         const value = group.productLinks[productId];
 
         if (!value || !isValidUrlOrPath(value)) {
-          errors.push(`Checkout inválido para ${productId} em ${group.label}.`);
+          errors.push(`Invalid checkout for ${productId} in ${group.label}.`);
         }
       });
     });
   } else {
     if (!config.checkoutLinks.some((link) => link.id === config.activeCheckoutLinkId)) {
-      errors.push("Selecione um link de checkout ativo.");
+      errors.push("Select an active checkout link.");
     }
 
     config.checkoutLinks.forEach((link) => {
       if (!link.id.trim() || !link.label.trim() || !isValidUrlOrPath(link.url)) {
-        errors.push("Todo link de checkout precisa ter id, label e URL válida.");
+        errors.push("Every checkout link needs an id, label, and valid URL.");
       }
     });
   }

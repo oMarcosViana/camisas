@@ -10,7 +10,7 @@ export async function GET(request: Request) {
   const password = url.searchParams.get("password") ?? "";
 
   if (wantsAdmin && password !== getAdminPassword()) {
-    return NextResponse.json({ error: "Senha inválida." }, { status: 401 });
+    return NextResponse.json({ error: "Invalid password." }, { status: 401 });
   }
 
   const config = await readSiteConfig();
@@ -28,11 +28,11 @@ export async function POST(request: Request) {
   };
 
   if (body.password !== getAdminPassword()) {
-    return NextResponse.json({ error: "Senha inválida." }, { status: 401 });
+    return NextResponse.json({ error: "Invalid password." }, { status: 401 });
   }
 
   if (!body.config) {
-    return NextResponse.json({ error: "Configuração ausente." }, { status: 400 });
+    return NextResponse.json({ error: "Missing configuration." }, { status: 400 });
   }
 
   const errors = validateSiteConfig(body.config);
